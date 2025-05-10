@@ -1,0 +1,13 @@
+# Sample notification triggers, written as combinations of data elements. These are labelled
+# examples for the synthetic data set, not legal advice: the real list depends on the
+# jurisdictions and contracts that apply to the incident.
+rules:
+  - name: name+ssn
+    description: Sample rule. Name together with a Social Security number.
+    all_of: [name, ssn]
+  - name: name+diagnosis
+    description: Sample rule. Name together with a diagnosis.
+    all_of: [name, diagnosis]
+  - name: name+insurance_id
+    description: Sample rule. Name together with a health-plan member id.
+    all_of: [name, insurance_id]

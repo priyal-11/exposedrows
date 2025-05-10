@@ -1,0 +1,21 @@
+# Subject map: the primary key of every table and how each table's rows resolve to the
+# data subject (here, a patient). A table with neither `subject` nor `via` has no data
+# subject; exposures from it are tracked as row keys but notify nobody.
+subject: patient_id
+tables:
+  patients:
+    primary_key: id
+    subject: id            # the row is the subject
+  visits:
+    primary_key: id
+    subject: patient_id    # column holding the subject id
+  insurance:
+    primary_key: id
+    subject: patient_id
+  diagnoses:
+    primary_key: id
+    via:                   # resolve through another table's subject
+      column: visit_id
+      table: visits        # diagnoses.visit_id = visits.<primary_key>
+  staff:
+    primary_key: id

@@ -1,0 +1,16 @@
+# Data-classification map: which columns carry which kind of personal data.
+# Columns that are not listed carry no classified element.
+elements: [name, ssn, dob, address, email, diagnosis, insurance_id]
+tables:
+  patients:
+    first_name: name
+    last_name: name
+    ssn: ssn
+    dob: dob
+    address: address
+    email: email
+  diagnoses:
+    code: diagnosis
+    description: diagnosis
+  insurance:
+    member_id: insurance_id
